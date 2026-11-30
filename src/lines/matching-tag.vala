@@ -14,12 +14,7 @@ namespace Tags {
         private List<ulong> handlerids;
 
         public static int matching_tag_compare (MatchingTag a, MatchingTag b) {
-            MatchingTag mta = (MatchingTag) a;
-            MatchingTag mtb = (MatchingTag) b;
-            if (mta.tag == mtb.tag)
-                return 0;
-            else
-                return -1;
+            return (a.tag == b.tag) ? 0 : -1;
         }
 
         construct {

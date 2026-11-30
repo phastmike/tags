@@ -33,7 +33,7 @@ namespace Tags {
             set_tooltip_text (tag.description);
             subtitle.label = tag.pattern;
 
-            hitcounter.label = "%u".printf (context.hit_counter.count);
+            //hitcounter.label = "%u".printf (context.hit_counter.count);
 
             if (tag.description == null) {
                 tag.description = "";

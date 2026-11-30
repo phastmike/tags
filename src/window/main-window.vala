@@ -683,7 +683,7 @@ namespace Tags {
             file_tags = null;
             tags.remove_all ();
             filter.update ();
-            minimap.set_array (LineStore.model_to_array(lines_view.lines));
+            //minimap.set_array (LineStore.model_to_array(lines_view.lines));
         }
 
         private void action_load_tags () {
@@ -701,7 +701,6 @@ namespace Tags {
         }
 
         private void load_tags_from_file (File file, bool import = false) {
-            //message ("load_tags_from_file: '%s'".printf (file.get_basename ()));
             tags.from_file.begin  (file, null, import, (obj, res) => {
                 tags.from_file.end (res);
                 //filter.update ();
@@ -794,26 +793,13 @@ namespace Tags {
 
         private void action_hide_untagged_lines () {
             if (file_opened == null) { return; }
-            filter.active = !filter.active;
 
-            /*
-            if (filter.active) {
-                main_banner.set_revealed (true);
-                main_banner.set_title (_("Untagged lines are hidden"));
-            } else {
-                main_banner.set_revealed (false);
-            }
-            */
+            filter.active = !filter.active;
+            minimap.set_array (LineStore.model_to_array(lines_view.lines));
 
             // Should bind this property !
             var action = this.lookup_action ("action_hide_untagged_lines");
             action.change_state (new Variant.boolean ((bool) filter.active));
-
-            // FIXME: 
-            //Timeout.add (500, () => {
-                minimap.set_array (LineStore.model_to_array(lines_view.lines));
-            //    return false;
-            //});
 
             action = this.lookup_action ("action_toggle_search");
             if (action.get_state ().get_boolean () == true) {

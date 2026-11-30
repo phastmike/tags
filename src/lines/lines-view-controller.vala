@@ -31,45 +31,36 @@ namespace Tags {
                 return;
             }
 
-            Idle.add (() => {
-                if (updating) {
-                    queued_update = true;
-                    return false;
-                }
+            if (updating) {
+                queued_update = true;
+                return;
+            }
 
-                update_mixing_async.begin ( (s, p) => {
-                    update_mixing_async.end (p);
-                    mix_updated ();
-                    tags.hitcounter_lock_all ();
-                });
-
-                return false;
+            update_mixing_async.begin ( (s, p) => {
+                update_mixing_async.end (p);
+                mix_updated ();
+                tags.hitcounter_lock_all ();
             });
         }
 
         async void update_mixing_async ()  {
             updating = true;
 
-            SourceFunc callback = update_mixing_async.callback;
             for (uint i = 0; i < lines_model.get_n_items (); i++) {
                 var line = lines_model.get_item (i) as Line;
-                Idle.add_once (() => {
-                    update_mixing_for_line (line);
-                    Idle.add ((owned) callback);
-                });
-                callback = update_mixing_async.callback;
-                yield;
+                update_mixing_for_line (line);
                 double progress = (double)(i + 1) / (double)lines_model.get_n_items ();
                 mixing_progress_update (progress);
+                Idle.add_once ( () => {
+                    update_mixing_async.callback ();
+                });
+                yield;
             }
+
             updating = false;
             if (queued_update) {
                 queued_update = false;
-                update_mixing_async.begin ( (s, p) => {
-                    update_mixing_async.end (p);
-                    mix_updated ();
-                    tags.hitcounter_lock_all ();
-                });
+                update_mixing_async.begin ();
             }
         }
 

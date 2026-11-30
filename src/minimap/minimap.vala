@@ -199,7 +199,7 @@ public class Minimap : Adw.Bin {
         minimap_cached = null;
 
         height = lines.length * line_height;
-        return_if_fail (height >= 0);
+        return_if_fail (height >= 0);   // NOTE: KEEP ??
 
         drawing_area.set_size_request(width, height);
 
@@ -208,7 +208,7 @@ public class Minimap : Adw.Bin {
         minimap_cached = new Cairo.RecordingSurface (Cairo.Content.COLOR_ALPHA, bounds);
 
         cr = new Cairo.Context (minimap_cached);
-        return_if_fail (cr != null);
+        return_if_fail (cr != null);    // NOTE: KEEP?
 
         for (int i = 0; i < lines.length; i++) {
             double y = i * line_height;
@@ -240,8 +240,11 @@ public class Minimap : Adw.Bin {
     // FIXME: Rename. This is not really setting an array, but updating the content of the minimap.
     public void set_array (string[] lines) {
         this.lines = lines;
-        redraw_lines ();
-        drawing_area.queue_draw ();
+        Idle.add ( () => {
+            redraw_lines ();
+            drawing_area.queue_draw ();
+            return Source.REMOVE;
+        });
     }
 
     private void on_motion(double x, double y) {
