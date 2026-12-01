@@ -9,7 +9,7 @@
 
 namespace Tags {
     public class Line : Object {
-        private List<MatchingTag> matching_tags;
+        public List<MatchingTag> matching_tags;
 
         public uint         number  { get; construct; }
         public string?      text    { get; construct; }

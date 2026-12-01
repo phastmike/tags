@@ -107,7 +107,6 @@ namespace Tags {
                     );
                     store.remove (i);
                     have_changed = true;
-                    //message ("TagStore:remove_tag: %s removed", to_remove.pattern);
                     return;
                 }
             }
@@ -124,9 +123,15 @@ namespace Tags {
         public void remove_all () {
             for (var i = 0; i < store.get_n_items (); i++) {
                 var ctx = store.get_object (i) as TagContext;
-                Gtk.StyleContext.remove_provider_for_display (
-                    Gdk.Display.get_default (), ctx.css_provider
-                );
+                var tag = ctx.tag;
+                Idle.add_once ( () => {
+                    tag.to_be_deleted ();
+                    deleted (tag);
+                    Gtk.StyleContext.remove_provider_for_display (
+                        Gdk.Display.get_default (), ctx.css_provider
+                    );
+                    //store.remove (i);
+                });
             }
             store.remove_all ();
             have_changed = false;

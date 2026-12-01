@@ -30,6 +30,10 @@ namespace Tags {
             model.set_watch_items (false);
         }
 
+        public Line? get_line_numbered (uint nr) {
+            return model.get_item (nr) as Line;
+        }
+
         public async void to_file (File file) {
             Line line;
             StringBuilder str;

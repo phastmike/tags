@@ -232,6 +232,7 @@ namespace Tags {
             application.set_accels_for_action("win.action_toggle_search", {"<primary>f"});
         }
 
+        /*
         public bool delegate_line_filter_callback (string? text) {
             if (text == null) return false;
 
@@ -244,6 +245,7 @@ namespace Tags {
             
             return false;
         }
+        */
 
         private void setup_preferences () {
             var preferences = Preferences.instance ();
@@ -360,6 +362,7 @@ namespace Tags {
             });
         }
 
+        /*
         private Gdk.RGBA? delegate_minimap_bgcolor_getter (string? text) {
             for (uint i = 0; i < tags.model.get_n_items (); i++) {
                 var ctx = tags.model.get_item (i) as TagContext;
@@ -368,6 +371,12 @@ namespace Tags {
                 }
             }
             return null;
+        }
+        */
+
+        private Gdk.RGBA? delegate_minimap_bgcolor_getter (uint line_nr) {
+            var line = filterer.get_line_numbered (line_nr);
+            return (line != null && line.mtag != null ) ? line.mtag.tag.colors.bg : null;
         }
 
         private void setup_minimap (Gtk.Adjustment adj) {
@@ -436,7 +445,7 @@ namespace Tags {
                         toast_main.set_timeout (3);
                         toast_main.set_title (_("Found '%s' in line %u").printf (search_entry.text, line.number));
                         if (tags.check_if_pattern_exists (search_entry.text) == false) {
-                            toast_main.set_button_label (_("Add search as Tag"));
+                            toast_main.set_button_label (_("_Add search as Tag"));
                             toast_main.set_action_name ("win.action_add_tag_from_search");
                         } else {
                             toast_main.set_button_label ("");
@@ -682,7 +691,8 @@ namespace Tags {
         private void tags_remove_all () {
             file_tags = null;
             tags.remove_all ();
-            filter.update ();
+            lines_view_controller.update_mixing ();
+            //filter.update ();
             //minimap.set_array (LineStore.model_to_array(lines_view.lines));
         }
 

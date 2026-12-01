@@ -27,6 +27,9 @@ namespace Tags {
         }
 
         // METHODS
+        public Line? get_line_numbered (uint nr) {
+            return model.get_item (nr) as Line;
+        }
 
         public void remove_all () {
             // Splice the model with an empty array to remove all items
