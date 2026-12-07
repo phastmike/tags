@@ -289,7 +289,7 @@ namespace Tags {
             tags_view = new TagsView (tags);
 
             tags_view.listbox.row_activated.connect ((row) => {
-                if (!tags_edit_mode) { return; }
+                if (!tags_edit_mode) return;
                 var tag = ((TagRow) row).context.tag;
                 dialog_edit_tag (tag);
             });

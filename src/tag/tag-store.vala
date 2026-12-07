@@ -26,7 +26,7 @@ namespace Tags {
             }
         }
 
-        public bool have_changed { get; set; default = false; }
+        public bool have_changed { get; private set; default = false; }
 
         /* SIGNALS */
 

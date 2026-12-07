@@ -119,7 +119,7 @@ namespace Tags {
             }
         }
 
-        public TagDialog.for_editing (Tag tag) {
+        public TagDialog.for_editing (Tag tag) requires (tag != null) {
 
             row_btn_edit_tag.set_visible (true);
             row_btn_delete_tag.set_visible (true);
